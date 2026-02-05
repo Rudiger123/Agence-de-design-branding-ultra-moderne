@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en" class="antialiased">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA 2026 | Digital Masterpieces</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'neon-pink': '#FF006E',
+                        'neon-purple': '#8338EC',
+                        'deep-black': '#000000',
+                        'glass': 'rgba(255, 255, 255, 0.05)',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                        'hero-glow': 'conic-gradient(from 90deg at 50% 50%, #000000 0%, #1a0b2e 50%, #000000 100%)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --cursor-size: 20px;
+        }
+        
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+            cursor: none; /* Hide default cursor */
+        }
+
+        /* CUSTOM CURSOR */
+        #cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--cursor-size);
+            height: var(--cursor-size);
+            border: 1px solid #FF006E;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background-color 0.3s;
+            mix-blend-mode: difference;
+        }
+        #cursor.hovered {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255, 0, 110, 0.2);
+            border-color: transparent;
+        }
+
+        /* NOISE OVERLAY (Cinematic Feel) */
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9000;
+            opacity: 0.03;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+        }
+
+        /* UTILITIES */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .neon-text-glow {
+            text-shadow: 0 0 20px rgba(131, 56, 236, 0.5);
+        }
+
+        .clip-text-image {
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            background-image: linear-gradient(45deg, #fff, #8338EC);
+        }
+
+        /* PRELOADER */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* SCROLLBAR HIDE */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+    </style>
+</head>
+<body class="selection:bg-neon-pink selection:text-white">
+
+    <div id="preloader">
+        <div class="text-6xl font-display font-bold text-transparent bg-clip-text bg-gradient-to-r from-neon-pink to-neon-purple" id="counter">0%</div>
+    </div>
+
+    <div id="cursor"></div>
+
+    <div class="noise-overlay"></div>
+
+    <canvas id="hero-canvas" class="fixed top-0 left-0 w-full h-full -z-10 opacity-40"></canvas>
+
+    <header class="fixed top-0 w-full z-50 transition-all duration-300 py-6" id="navbar">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-2xl font-display font-bold tracking-tighter hoverable" data-cursor="hover">
+                AURA<span class="text-neon-pink">.</span>
+            </a>
+            
+            <nav class="hidden md:flex gap-8 glass-panel px-8 py-3 rounded-full">
+                <a href="#services" class="text-sm font-medium hover:text-neon-pink transition-colors hoverable">Services</a>
+                <a href="#work" class="text-sm font-medium hover:text-neon-pink transition-colors hoverable">Work</a>
+                <a href="#process" class="text-sm font-medium hover:text-neon-pink transition-colors hoverable">Process</a>
+            </nav>
+
+            <a href="#contact" class="group relative px-6 py-2 rounded-full border border-neon-pink overflow-hidden hoverable">
+                <div class="absolute inset-0 w-full h-full bg-neon-pink transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></div>
+                <span class="relative z-10 text-sm font-bold group-hover:text-black transition-colors">Start Project</span>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <section class="relative h-screen flex items-center justify-center overflow-hidden">
+            <div class="container mx-auto px-6 text-center z-10">
+                <div class="inline-block mb-4 px-4 py-1 rounded-full border border-white/10 bg-white/5 backdrop-blur-md">
+                    <span class="text-xs uppercase tracking-widest text-neon-pink">Est. 2026 • The Future is Here</span>
+                </div>
+                
+                <h1 class="text-6xl md:text-8xl lg:text-[7rem] font-display font-bold leading-none tracking-tighter mb-8 scramble-text">
+                    TRANSFORM<br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-neon-pink to-neon-purple">VISIONS</span> INTO<br>
+                    MASTERPIECES
+                </h1>
+
+                <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light">
+                    Premium design & development for brands ready to dominate their market. We don't just build websites; we build digital empires.
+                </p>
+
+                <div class="flex flex-col md:flex-row gap-6 justify-center items-center">
+                    <a href="#contact" class="hoverable relative px-8 py-4 bg-neon-pink text-black font-display font-bold text-lg rounded-sm overflow-hidden group">
+                        <span class="absolute inset-0 w-full h-full bg-white transform translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out"></span>
+                        <span class="relative z-10 group-hover:text-neon-pink transition-colors">Start Your Project</span>
+                    </a>
+                    <a href="#work" class="hoverable text-white font-display font-bold text-lg border-b border-white/30 hover:border-neon-purple transition-all pb-1">
+                        View Our Work
+                    </a>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+                <span class="text-[10px] uppercase tracking-widest text-gray-500">Scroll</span>
+                <div class="w-[1px] h-12 bg-gradient-to-b from-neon-pink to-transparent"></div>
+            </div>
+        </section>
+
+        <section class="py-12 border-y border-white/5 bg-black/50 backdrop-blur-sm relative z-20">
+            <div class="flex overflow-hidden relative">
+                <div class="flex animate-marquee whitespace-nowrap gap-16 items-center px-8 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
+                    <span class="text-2xl font-display font-bold hover:text-neon-pink cursor-default">GOOGLE</span>
+                    <span class="text-2xl font-display font-bold hover:text-neon-purple cursor-default">SPOTIFY</span>
+                    <span class="text-2xl font-display font-bold hover:text-neon-pink cursor-default">NIKE</span>
+                    <span class="text-2xl font-display font-bold hover:text-neon-purple cursor-default">TESLA</span>
+                    <span class="text-2xl font-display font-bold hover:text-neon-pink cursor-default">AIRBNB</span>
+                    <span class="text-2xl font-display font-bold hover:text-neon-purple cursor-default">STRIPE</span>
+                    <span class="text-2xl font-display font-bold hover:text-neon-pink cursor-default">GOOGLE</span>
+                    <span class="text-2xl font-display font-bold hover:text-neon-purple cursor-default">SPOTIFY</span>
+                    <span class="text-2xl font-display font-bold hover:text-neon-pink cursor-default">NIKE</span>
+                    <span class="text-2xl font-display font-bold hover:text-neon-purple cursor-default">TESLA</span>
+                    <span class="text-2xl font-display font-bold hover:text-neon-pink cursor-default">AIRBNB</span>
+                    <span class="text-2xl font-display font-bold hover:text-neon-purple cursor-default">STRIPE</span>
+                </div>
+            </div>
+            <div class="container mx-auto px-6 mt-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="reveal-up">
+                    <h3 class="text-4xl md:text-5xl font-display font-bold text-white">150+</h3>
+                    <p class="text-sm text-gray-400 mt-2">Projects Delivered</p>
+                </div>
+                <div class="reveal-up">
+                    <h3 class="text-4xl md:text-5xl font-display font-bold text-white">98%</h3>
+                    <p class="text-sm text-gray-400 mt-2">Client Satisfaction</p>
+                </div>
+                <div class="reveal-up">
+                    <h3 class="text-4xl md:text-5xl font-display font-bold text-white">5yrs</h3>
+                    <p class="text-sm text-gray-400 mt-2">Of Excellence</p>
+                </div>
+                <div class="reveal-up">
+                    <h3 class="text-4xl md:text-5xl font-display font-bold text-white">$50M+</h3>
+                    <p class="text-sm text-gray-400 mt-2">Revenue Generated</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="py-32 relative">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl md:text-6xl font-display font-bold mb-16 reveal-up">
+                    Our <span class="text-neon-pink">Expertise</span>
+                </h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="service-card group glass-panel p-8 rounded-2xl hoverable relative overflow-hidden transition-all duration-500 hover:border-neon-pink/50">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-neon-pink/20 blur-[50px] rounded-full transform translate-x-10 -translate-y-10 group-hover:scale-150 transition-transform"></div>
+                        <div class="text-5xl mb-6 group-hover:-translate-y-2 transition-transform duration-300">💎</div>
+                        <h3 class="text-2xl font-display font-bold mb-2">Brand Identity</h3>
+                        <p class="text-gray-400 mb-6">From concept to iconic. We forge brands that burn into the retina of your audience.</p>
+                        <ul class="text-sm text-gray-300 space-y-2">
+                            <li class="flex items-center"><span class="w-1.5 h-1.5 bg-neon-pink rounded-full mr-2"></span>Logo & Strategy</li>
+                            <li class="flex items-center"><span class="w-1.5 h-1.5 bg-neon-pink rounded-full mr-2"></span>Visual Systems</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-card group glass-panel p-8 rounded-2xl hoverable relative overflow-hidden transition-all duration-500 hover:border-neon-purple/50">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-neon-purple/20 blur-[50px] rounded-full transform translate-x-10 -translate-y-10 group-hover:scale-150 transition-transform"></div>
+                        <div class="text-5xl mb-6 group-hover:-translate-y-2 transition-transform duration-300">🌐</div>
+                        <h3 class="text-2xl font-display font-bold mb-2">Web Design & Dev</h3>
+                        <p class="text-gray-400 mb-6">Experiences that convert. Immersive front-ends backed by rock-solid architecture.</p>
+                        <ul class="text-sm text-gray-300 space-y-2">
+                            <li class="flex items-center"><span class="w-1.5 h-1.5 bg-neon-purple rounded-full mr-2"></span>WebGL & 3D</li>
+                            <li class="flex items-center"><span class="w-1.5 h-1.5 bg-neon-purple rounded-full mr-2"></span>Creative Coding</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-card group glass-panel p-8 rounded-2xl hoverable relative overflow-hidden transition-all duration-500 hover:border-neon-purple/50">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-neon-purple/20 blur-[50px] rounded-full transform translate-x-10 -translate-y-10 group-hover:scale-150 transition-transform"></div>
+                        <div class="text-5xl mb-6 group-hover:-translate-y-2 transition-transform duration-300">⚡</div>
+                        <h3 class="text-2xl font-display font-bold mb-2">Motion Design</h3>
+                        <p class="text-gray-400 mb-6">Stories that move. Kinetic typography and micro-interactions that delight.</p>
+                    </div>
+
+                    <div class="service-card group glass-panel p-8 rounded-2xl hoverable relative overflow-hidden transition-all duration-500 hover:border-neon-pink/50">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-neon-pink/20 blur-[50px] rounded-full transform translate-x-10 -translate-y-10 group-hover:scale-150 transition-transform"></div>
+                        <div class="text-5xl mb-6 group-hover:-translate-y-2 transition-transform duration-300">🚀</div>
+                        <h3 class="text-2xl font-display font-bold mb-2">Growth Strategy</h3>
+                        <p class="text-gray-400 mb-6">Growth that scales. Data-driven campaigns to launch your product to the moon.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="work" class="py-20 overflow-hidden">
+            <div class="container mx-auto px-6 mb-12">
+                <h2 class="text-4xl md:text-6xl font-display font-bold">Selected <span class="text-neon-purple">Works</span></h2>
+            </div>
+            
+            <div id="portfolio-container" class="flex gap-12 px-6 w-max">
+                <div class="portfolio-item relative w-[80vw] md:w-[600px] h-[70vh] group hoverable cursor-none">
+                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop" class="w-full h-full object-cover rounded-xl filter grayscale group-hover:grayscale-0 transition-all duration-700" alt="Abstract Crypto Art">
+                    <div class="absolute bottom-0 left-0 w-full p-8 bg-gradient-to-t from-black via-black/80 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+                        <h3 class="text-3xl font-display font-bold">Nebula</h3>
+                        <p class="text-neon-pink">Crypto Brand Revolution</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item relative w-[80vw] md:w-[600px] h-[70vh] group hoverable">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2670&auto=format&fit=crop" class="w-full h-full object-cover rounded-xl filter grayscale group-hover:grayscale-0 transition-all duration-700" alt="Tech UI">
+                    <div class="absolute bottom-0 left-0 w-full p-8 bg-gradient-to-t from-black via-black/80 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+                        <h3 class="text-3xl font-display font-bold">Quantum UI</h3>
+                        <p class="text-neon-purple">SaaS Platform Redesign</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item relative w-[80vw] md:w-[600px] h-[70vh] group hoverable">
+                    <img src="https://images.unsplash.com/photo-1634152962476-4b8a00e1915c?q=80&w=2576&auto=format&fit=crop" class="w-full h-full object-cover rounded-xl filter grayscale group-hover:grayscale-0 transition-all duration-700" alt="Dark Fashion">
+                    <div class="absolute bottom-0 left-0 w-full p-8 bg-gradient-to-t from-black via-black/80 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+                        <h3 class="text-3xl font-display font-bold">Eclipse</h3>
+                        <p class="text-white">Luxury E-commerce</p>
+                    </div>
+                </div>
+                
+                 <div class="portfolio-item relative w-[80vw] md:w-[600px] h-[70vh] group hoverable flex items-center justify-center glass-panel rounded-xl border border-white/10">
+                    <div class="text-center">
+                        <h3 class="text-4xl font-display font-bold mb-4">You Next?</h3>
+                        <a href="#contact" class="text-neon-pink underline underline-offset-8">Let's talk</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="process" class="py-32">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl md:text-6xl font-display font-bold mb-20 text-center">From Vision to <span class="text-neon-pink">Victory</span></h2>
+                
+                <div class="relative border-l border-white/10 ml-4 md:ml-1/2 space-y-20">
+                    <div class="process-step relative pl-12 md:pl-0 md:w-1/2 md:ml-auto md:text-left">
+                        <div class="absolute left-[-5px] top-2 w-3 h-3 bg-neon-pink rounded-full shadow-[0_0_15px_#FF006E]"></div>
+                        <h3 class="text-6xl font-display font-bold text-white/5 absolute -top-10 left-10 md:left-auto md:-left-20 z-0">01</h3>
+                        <div class="relative z-10 pl-6 md:pl-12">
+                            <h4 class="text-2xl font-bold mb-4 text-neon-pink">Discovery</h4>
+                            <p class="text-gray-400">We deep-dive into your vision, audience, and market. No stone left unturned.</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step relative pl-12 md:pl-0 md:w-1/2 md:mr-auto md:text-right md:-ml-full">
+                        <div class="absolute left-[-5px] md:right-[-5px] md:left-auto top-2 w-3 h-3 bg-neon-purple rounded-full shadow-[0_0_15px_#8338EC]"></div>
+                         <h3 class="text-6xl font-display font-bold text-white/5 absolute -top-10 left-10 md:left-auto md:-right-20 z-0">02</h3>
+                        <div class="relative z-10 pl-6 md:pr-12 md:pl-0">
+                            <h4 class="text-2xl font-bold mb-4 text-neon-purple">Strategy</h4>
+                            <p class="text-gray-400">We craft a roadmap tailored to your specific goals. Architecture meets Art.</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step relative pl-12 md:pl-0 md:w-1/2 md:ml-auto md:text-left">
+                        <div class="absolute left-[-5px] top-2 w-3 h-3 bg-white rounded-full shadow-[0_0_15px_#ffffff]"></div>
+                        <h3 class="text-6xl font-display font-bold text-white/5 absolute -top-10 left-10 md:left-auto md:-left-20 z-0">03</h3>
+                        <div class="relative z-10 pl-6 md:pl-12">
+                            <h4 class="text-2xl font-bold mb-4 text-white">Creation</h4>
+                            <p class="text-gray-400">Obsessive attention to detail. We build with the latest tech stack (WebGL, React, GSAP).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-32 relative overflow-hidden">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-gradient-radial from-neon-purple/20 to-transparent blur-[100px] pointer-events-none"></div>
+
+            <div class="container mx-auto px-6 relative z-10 max-w-4xl">
+                <div class="text-center mb-16">
+                    <h2 class="text-5xl md:text-7xl font-display font-bold mb-6">Ready to Create <br>Something <span class="text-neon-pink">Legendary?</span></h2>
+                    <p class="text-gray-400 text-lg">Limited slots available for Q2 2026. Secure your timeline.</p>
+                </div>
+
+                <form class="glass-panel p-8 md:p-12 rounded-3xl space-y-6 border-t border-white/10 shadow-2xl" onsubmit="event.preventDefault(); alert('Request sent to the future! 🚀');">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="group">
+                            <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2 group-focus-within:text-neon-pink transition-colors">Name</label>
+                            <input type="text" class="w-full bg-black/50 border-b border-white/20 p-4 text-white focus:outline-none focus:border-neon-pink transition-colors rounded-t-lg hoverable" placeholder="Elon Musk">
+                        </div>
+                        <div class="group">
+                            <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2 group-focus-within:text-neon-pink transition-colors">Email</label>
+                            <input type="email" class="w-full bg-black/50 border-b border-white/20 p-4 text-white focus:outline-none focus:border-neon-pink transition-colors rounded-t-lg hoverable" placeholder="elon@mars.com">
+                        </div>
+                    </div>
+                    
+                    <div class="group">
+                        <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2 group-focus-within:text-neon-pink transition-colors">Project Vision</label>
+                        <textarea rows="4" class="w-full bg-black/50 border-b border-white/20 p-4 text-white focus:outline-none focus:border-neon-pink transition-colors rounded-t-lg resize-none hoverable" placeholder="I want to build a website that..."></textarea>
+                    </div>
+
+                    <div class="pt-4">
+                        <button type="submit" class="w-full py-6 bg-gradient-to-r from-neon-pink to-neon-purple text-white font-bold text-xl tracking-widest uppercase rounded-lg hover:shadow-[0_0_30px_rgba(255,0,110,0.5)] transition-shadow transform hover:-translate-y-1 duration-300 hoverable">
+                            Launch My Project
+                        </button>
+                        <p class="text-center text-xs text-gray-600 mt-4">Expected response time: 24h</p>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-white/10 bg-black pt-20 pb-10">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-20">
+                <div class="col-span-1 md:col-span-1">
+                    <h2 class="text-3xl font-display font-bold mb-4">AURA.</h2>
+                    <p class="text-gray-500 text-sm">Designing tomorrow's brands today. Based in the Cloud, operating Worldwide.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-6">Quick Links</h4>
+                    <ul class="space-y-4 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-neon-pink transition-colors">Services</a></li>
+                        <li><a href="#" class="hover:text-neon-pink transition-colors">Portfolio</a></li>
+                        <li><a href="#" class="hover:text-neon-pink transition-colors">About</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-6">Social</h4>
+                    <ul class="space-y-4 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-neon-purple transition-colors">Twitter / X</a></li>
+                        <li><a href="#" class="hover:text-neon-purple transition-colors">Instagram</a></li>
+                        <li><a href="#" class="hover:text-neon-purple transition-colors">LinkedIn</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-6">Stay Inspired</h4>
+                    <div class="flex border-b border-white/20 pb-2">
+                        <input type="email" placeholder="Email address" class="bg-transparent w-full outline-none text-sm text-white">
+                        <button class="text-neon-pink hover:text-white transition-colors">→</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row justify-between items-center text-xs text-gray-700 border-t border-white/5 pt-8">
+                <p>&copy; 2026 AURA Agency. All rights reserved.</p>
+                <div class="flex gap-6 mt-4 md:mt-0">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    
+    <script>
+        // 1. PRELOADER LOGIC
+        const counter = document.getElementById('counter');
+        const preloader = document.getElementById('preloader');
+        let count = 0;
+        
+        const updateCounter = () => {
+            count += Math.floor(Math.random() * 5) + 1;
+            if (count > 100) count = 100;
+            counter.innerText = count + '%';
+            
+            if (count < 100) {
+                requestAnimationFrame(updateCounter);
+            } else {
+                gsap.to(preloader, {
+                    yPercent: -100,
+                    duration: 1.5,
+                    ease: "power4.inOut",
+                    delay: 0.5
+                });
+                initAnimations();
+            }
+        };
+        requestAnimationFrame(updateCounter);
+
+        // 2. SMOOTH SCROLL (LENIS)
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            smooth: true,
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // 3. CUSTOM CURSOR & MAGNETIC EFFECT
+        const cursor = document.getElementById('cursor');
+        const hoverables = document.querySelectorAll('.hoverable');
+
+        document.addEventListener('mousemove', (e) => {
+            gsap.to(cursor, {
+                x: e.clientX,
+                y: e.clientY,
+                duration: 0.1,
+                ease: "power2.out"
+            });
+        });
+
+        hoverables.forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hovered'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hovered'));
+        });
+
+        // 4. CANVAS BACKGROUND (Interactive Particle Network)
+        const canvas = document.getElementById('hero-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.size = Math.random() * 2;
+                this.color = Math.random() > 0.5 ? '#FF006E' : '#8338EC';
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 50; i++) particles.push(new Particle());
+
+        // Mouse interaction for canvas
+        let mouse = { x: null, y: null };
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+                
+                // Draw connections
+                particles.forEach(p2 => {
+                    const dx = p.x - p2.x;
+                    const dy = p.y - p2.y;
+                    const dist = Math.sqrt(dx*dx + dy*dy);
+                    if (dist < 150) {
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${1 - dist/150})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.stroke();
+                    }
+                });
+
+                // Mouse repulsion/attraction
+                if(mouse.x) {
+                    const dx = p.x - mouse.x;
+                    const dy = p.y - mouse.y;
+                    const dist = Math.sqrt(dx*dx + dy*dy);
+                    if(dist < 200) {
+                        ctx.strokeStyle = `rgba(131, 56, 236, ${1 - dist/200})`;
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(mouse.x, mouse.y);
+                        ctx.stroke();
+                    }
+                }
+            });
+            requestAnimationFrame(animateCanvas);
+        }
+        animateCanvas();
+
+        // 5. GSAP ANIMATIONS
+        function initAnimations() {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Hero Text Scramble/Reveal
+            gsap.from(".scramble-text", {
+                duration: 1.5,
+                y: 100,
+                opacity: 0,
+                ease: "power4.out",
+                stagger: 0.1
+            });
+
+            // Navbar Glass Effect on Scroll
+            ScrollTrigger.create({
+                start: "top -80",
+                end: 99999,
+                toggleClass: { className: "bg-black/80 backdrop-blur-md border-b border-white/10", targets: "#navbar" }
+            });
+
+            // Reveal Up Elements
+            gsap.utils.toArray('.reveal-up').forEach(elem => {
+                gsap.from(elem, {
+                    scrollTrigger: {
+                        trigger: elem,
+                        start: "top 80%",
+                    },
+                    y: 50,
+                    opacity: 0,
+                    duration: 1,
+                    ease: "power3.out"
+                });
+            });
+
+            // Horizontal Scroll Portfolio
+            const workSection = document.getElementById("work");
+            const container = document.getElementById("portfolio-container");
+            
+            if(window.innerWidth > 768) {
+                gsap.to(container, {
+                    x: () => -(container.scrollWidth - window.innerWidth),
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: workSection,
+                        start: "top top",
+                        end: () => "+=" + (container.scrollWidth - window.innerWidth),
+                        scrub: 1,
+                        pin: true,
+                        anticipatePin: 1
+                    }
+                });
+            }
+
+            // Service Cards 3D Tilt Effect
+            document.querySelectorAll('.service-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    
+                    const rotateX = ((y - centerY) / centerY) * -10;
+                    const rotateY = ((x - centerX) / centerX) * 10;
+                    
+                    gsap.to(card, {
+                        transformPerspective: 1000,
+                        rotateX: rotateX,
+                        rotateY: rotateY,
+                        scale: 1.02,
+                        duration: 0.5
+                    });
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    gsap.to(card, {
+                        rotateX: 0,
+                        rotateY: 0,
+                        scale: 1,
+                        duration: 0.5
+                    });
+                });
+            });
+        }
+        
+        // 6. EASTER EGG: KONAMI CODE
+        // Type 'aura' to toggle rainbow mode
+        let keySequence = [];
+        document.addEventListener('keydown', (e) => {
+            keySequence.push(e.key);
+            if (keySequence.length > 4) keySequence.shift();
+            if (keySequence.join('') === 'aura') {
+                alert('🌈 RAINBOW MODE ACTIVATED');
+                document.body.style.animation = 'rainbow 5s infinite';
+                const style = document.createElement('style');
+                style.innerHTML = `
+                    @keyframes rainbow { 
+                        0% { filter: hue-rotate(0deg); } 
+                        100% { filter: hue-rotate(360deg); } 
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        });
+
+    </script>
+</body>
+</html>
